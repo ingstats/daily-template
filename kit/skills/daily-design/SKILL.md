@@ -21,19 +21,21 @@ description: 팀 데일리 뉴스의 기획 대화 — 독자·소식·관심사
 6. 시사점은 어떤 관점으로? → 시사점 관점
 7. 매일 보고 싶은 숫자 3~6개는? → daily-market 스킬로 원천 확인
 
-## 3. 파일 만들기 (작업 폴더 `/home/claude/daily/` = 템플릿을 받은 곳)
-- `newsletter.yaml`: id(영문 소문자, 예 `finance-daily`, 1단계 저장소 이름과 같게), name(예 `재무팀 데일리`), cover_word, description, team(`하나캐피탈 ○○팀`), news_title, owner_email, guardrails.exclude_terms.
+## 3. 파일 만들기 (작업 폴더 = daily-github 3절에서 clone한 사이트 저장소)
+- `newsletter.yaml`: id(영문 소문자, 예 `finance-daily`, 1단계 저장소 이름과 같게), name(예 `재무팀 데일리`), cover_word, description, team(`하나캐피탈 ○○팀`), news_title, guardrails.exclude_terms.
   site_url·github_repo는 1단계 값, kakao_api는 카톡 연결 단계에서 채운다.
 - `editorial.md`: 템플릿의 1~2절만 채운다(1절 '이 뉴스레터가 답할 질문' 포함, 3~5절 공통 규칙은 그대로). 섹션 id는 영문 소문자(`funding`, `rates` 등).
 - `indicators.json`: daily-market 스킬로 확인한 지표만 넣는다.
 
-## 4. 보여 주고 확인
-아래 표와 지표 목록을 짧게 보여 주고 "이대로 갈까요?"를 묻는다. 고칠 점을 반영한 뒤 다음 단계로.
+## 4. 보여 주고 확인 → 사이트에 올리기
+아래 표와 지표 목록을 짧게 보여 주고 "이대로 갈까요?"를 묻는다. 고칠 점을 반영한 뒤:
+`python3 kit/scripts/build.py --meta` → `python3 kit/scripts/publish.py --message "팀 맞춤 설정" newsletter.yaml editorial.md indicators.json data/meta.json`
+사이트 제목이 팀 이름으로 바뀌고, 약 1분 뒤 GitHub Actions가 지표를 채운다.
 
 | 답할 질문 | 섹션 | 대표 키워드 | 시사점 관점 |
 |---|---|---|---|
 
 ## 소식 구성 바꾸기 (교육 이후)
-1. 사이트 저장소를 받아(`git clone --depth 1 https://github.com/<github_repo>`) 최근 3개 호와 editorial.md를 읽는다.
+1. 사이트 저장소를 붙여(`add_repo` access "push") clone하고 최근 3개 호와 editorial.md를 읽는다.
 2. 요청을 답할 질문·키워드·섹션·기사 수·제외 규칙 변경안으로 바꿔 **먼저 보여 주고** 승인을 받는다.
-3. 승인되면 editorial.md(필요하면 newsletter.yaml)를 고쳐 `python3 kit/scripts/bundle.py <오늘> editorial.md --message "편집 지침 변경"` → Gmail 초안 `[<ID>-SITE] <오늘> 대기`로 올린다(daily-run 8단계와 같음). 다음 날 아침부터 반영.
+3. 승인되면 editorial.md(필요하면 newsletter.yaml → `build.py --meta`)를 고쳐 `python3 kit/scripts/publish.py --message "편집 지침 변경" editorial.md`(newsletter.yaml·data/meta.json도 고쳤으면 함께). 다음 날 아침 호부터 반영.
