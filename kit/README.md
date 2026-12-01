@@ -4,8 +4,9 @@
 팀 맞춤 뉴스 사이트(GitHub Pages)와 평일 08:00 카카오톡 '나와의 채팅' 배포까지 만듭니다. AX Daily Report(axdaily.site)를 일반화했습니다.
 
 ## 배포
-- 이 폴더(`kit/`)가 Claude 플러그인 **hana-daily-kit**입니다. 저장소 맨 위 `.claude-plugin/marketplace.json`으로 조직 플러그인에 등록합니다
-  (Claude 조직 설정 › Plugins & skills › 이 저장소 추가 → '모두에게 설치').
+- 이 폴더(`kit/`)가 Claude 플러그인 **hana-daily-kit**입니다. 조직 동기화는 비공개 저장소만 받으므로, 비공개 저장소 `ingstats/hana-axile-plugins`의
+  `.claude-plugin/marketplace.json`이 이 폴더를 가리킵니다(git-subdir). 조직 설정 › Plugins & skills › Add › Sync from GitHub로 그 저장소를 등록합니다.
+- **키트를 고친 뒤**: 조직 설정 › Plugins & skills › Marketplaces › hana-axile › **Re-sync**를 눌러야 교육생에게 반영됩니다(이 저장소 푸시로는 자동 동기화되지 않음).
 - 교육 자료(교육 가이드, 시작 문장): AXile Crew 게시판 https://my-own-data.com/hana_axile/board/5
 
 | 폴더 | 내용 |
