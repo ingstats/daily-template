@@ -28,7 +28,7 @@ pip install --break-system-packages -q pyyaml jsonschema holidays
 시작 = 직전 호의 `collection_window.to`(이 뉴스레터 id의 호가 없으면 직전 평일 07:00 KST), 끝 = 오늘 07:00 KST.
 
 ## 4. 작성 (editorial.md를 그대로 따름)
-1. 섹션별 키워드로 WebSearch(섹션마다 2~3번, 결과가 부족하면 표현을 바꿔 다시).
+1. 섹션별 키워드로 WebSearch(섹션마다 2~3번, 결과가 부족하면 표현을 바꿔 다시). editorial.md 1절 '답할 질문'에 답하는 기사를 먼저 찾는다.
 2. 후보 기사는 원문을 WebFetch로 열어 **게재 시각**과 내용을 확인한다. 수집 기간 밖이면 버린다.
 3. `data/issues/<오늘>.json` 작성 — 규격 `kit/schema/issue.schema.json`:
    `schema_version` 2, `newsletter_id` = id, `issue_date` 오늘, `issue_no` = 이 뉴스레터 직전 최대 + 1(첫 호 1),
