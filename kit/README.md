@@ -6,7 +6,9 @@
 ## 배포
 - 이 폴더(`kit/`)가 Claude 플러그인 **hana-daily-kit**입니다. 조직 동기화는 비공개 저장소만 받으므로, 비공개 저장소 `ingstats/hana-axile-plugins`의
   `.claude-plugin/marketplace.json`이 이 폴더를 가리킵니다(git-subdir). 조직 설정 › Plugins & skills › Add › Sync from GitHub로 그 저장소를 등록합니다.
-- **키트를 고친 뒤**: 조직 설정 › Plugins & skills › Marketplaces › hana-axile › **Re-sync**를 눌러야 교육생에게 반영됩니다(이 저장소 푸시로는 자동 동기화되지 않음).
+- **키트 배포**: 비공개 저장소의 marketplace.json `sha`에 이 저장소의 배포할 커밋을 적어 푸시하면 조직 동기화가 자동으로 돌아 교육생에게 반영됩니다.
+  이 저장소에 푸시만 해서는 교육생 플러그인이 바뀌지 않습니다(고정된 커밋을 씀).
+- 스킬 description(맨 위 설명)에는 꺾쇠(< >)를 쓰지 않습니다(claude.ai 경고).
 - 교육 자료(교육 가이드, 시작 문장): AXile Crew 게시판 https://my-own-data.com/hana_axile/board/5
 
 | 폴더 | 내용 |
