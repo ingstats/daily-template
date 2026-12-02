@@ -14,6 +14,7 @@ news_title: 주요 동향           # 사이트 '이번 호 ○○' 제목
 site_url: ""                   # 예: https://아이디.github.io/finance-daily
 github_repo: ""                # 예: 아이디/finance-daily
 kakao_api: ""                  # Apps Script 웹 앱 주소(…/exec). 카톡 연결 후 채움
+telegram: ""                   # 텔레그램 공개 채널 주소(예 finance_daily, @ 없이). 비우면 텔레그램 발송 안 함
 short_url: ""                  # 무료 단축 링크(팀원 안내·QR용)
 data_tab: false                # 추적 탭(확장 시연) 사용 여부
 
@@ -21,7 +22,7 @@ schedule:
   timezone: Asia/Seoul
   days: [mon, tue, wed, thu, fri]
   publish_at: "07:10"          # Claude 예약 작업이 작성 시작
-  send_at: "08:00"             # 카톡 발송 (Apps Script)
+  send_at: "08:00"             # 카톡(Apps Script)·텔레그램(GitHub Actions) 발송
   market_at: "06:20"           # 지표 수집 (GitHub Actions)
   skip_kr_holidays: true
 
