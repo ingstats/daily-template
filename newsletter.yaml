@@ -22,7 +22,6 @@ schedule:
   days: [mon, tue, wed, thu, fri]
   publish_at: "07:10"          # Claude 예약 작업이 작성 시작 (받는 시각 50분 전, 정각·30분은 피함)
   send_at: "08:00"             # 받는 시각: 텔레그램 채널 게시 (GitHub Actions). 기획 대화에서 묻는다
-  market_at: "06:20"           # 지표 수집 (GitHub Actions)
   skip_kr_holidays: true
 
 collection_window: "전일 07:00 ~ 당일 07:00 (KST)"   # 끝 = publish_at의 정각(내림), 시작 = 직전 호의 끝
