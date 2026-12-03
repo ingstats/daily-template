@@ -9,10 +9,13 @@ description: AXile Crew 작업계획(WBS)에 실습 진행을 기록한다. dail
 이 스킬은 실습 진행을 그 작업계획에 기록한다. 교육생은 따로 적지 않는다.
 
 ## 전제
-- AXile Crew 커넥터 도구 `mark_step`, `update_fields`, `get_my_plan`, `get_template`가 보여야 한다(설정 › 커넥터 › AXile Crew 연결, Crew 계정 로그인).
+- 커넥터 **AXile Crew WBS**의 도구 `mark_step`, `update_fields`, `get_my_plan`, `get_template`가 보여야 한다(설정 › 커넥터 › AXile Crew WBS › 연결, Crew 계정 로그인). 자동 연결은 쓰지 않으므로 교육생마다 한 번 로그인한다.
 - 도구가 없거나 인증 오류가 나면 **실습을 멈추지 않는다.** 한 번만 알리고 계속한다:
-  "작업계획 기록이 연결되지 않았어요. 설정 › 커넥터에서 AXile Crew를 연결하면 운영진이 진도를 볼 수 있어요. 실습은 그대로 진행할게요."
+  "작업계획 기록이 연결되지 않았어요. 설정 › 커넥터에서 AXile Crew WBS를 연결하면 운영진이 진도를 볼 수 있어요. 실습은 그대로 진행할게요."
   연결되면 그때부터 기록하고, 이미 통과한 단계는 아래 '이어하기'로 한 번에 기록한다.
+
+## 연결 확인 (daily-start 0단계)
+`get_my_plan`을 한 번 호출한다. 되면 아무 말도 하지 않는다. 도구가 없거나 오류면 위 안내를 한 번 보여 주고 계속한다.
 
 ## 단계 번호
 작업계획 틀의 단계 순서 = daily-start의 1~5단계(① 사이트 개설 ② 팀 맞춤 구성 ③ 텔레그램 연결 ④ 첫 호 발행 ⑤ 평일 자동 운영).
@@ -26,6 +29,7 @@ description: AXile Crew 작업계획(WBS)에 실습 진행을 기록한다. dail
 | 1단계 통과 | `update_fields({"site_url": "https://<아이디>.github.io/<id>/"})` |
 | 2단계에서 교육생이 "이대로 갈까요?"에 확인했을 때 | `update_fields({"newsletter": name, "team": 팀, "readers": 독자, "questions": 답할 질문 1~3개(줄바꿈)})` |
 | 3단계 통과 | `update_fields({"channel_url": "https://t.me/<공개 주소>"})` |
+| 5단계 통과 | `mark_step(step=5, state="done")`만 한다. 틀의 할 일 '사이트 주소 제출'은 1단계에서 `site_url`을 기록했으므로 따로 처리하지 않는다(done이 할 일을 모두 완료로 바꾼다). |
 | 같은 동작이 두 번 실패해 멈췄을 때, 교육생이 "막혔어요"·"안 돼요"라고 할 때 | `update_fields({"help_needed": "<n단계> 무엇이 안 되는지 한 줄"})` |
 | 막힌 점이 풀렸을 때 | `update_fields({"help_needed": ""})` |
 

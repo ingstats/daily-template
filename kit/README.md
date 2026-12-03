@@ -13,7 +13,7 @@
 
 | 폴더 | 내용 |
 |---|---|
-| skills/ | 스킬 10종 — daily-start(전체 진행), daily-record(AXile Crew 작업계획 기록), daily-github, daily-design, daily-market, daily-telegram, daily-run, daily-schedule, daily-domain(고유 주소, 선택), daily-extend(시연) |
+| skills/ | 스킬 10종 — daily-start(전체 진행), daily-record(AXile Crew 작업계획 기록, 커넥터 AXile Crew WBS), daily-github, daily-design, daily-market, daily-telegram, daily-run, daily-schedule, daily-domain(고유 주소, 선택), daily-extend(시연) |
 | scripts/ | build.py(발행 검사), publish.py(커밋·푸시·Pages 확인), market.py(지표 주소·검사·병합), telegram.py(채널 게시·점검·미리 보기) |
 | schema/ | 발행물 규격 v2 |
 
@@ -39,8 +39,8 @@
 - 팀·관심 주제별 추가·삭제 추천: skills/daily-market/sources.md 3절.
 
 ## v1.3에서 바뀐 점 (v1.2 대비)
-- daily-record 스킬 추가: 실습 단계 시작·통과, 기획 내용, 사이트·채널 주소, 막힌 점을 AXile Crew 작업계획(조직 커넥터 `mark_step`·`update_fields`)에 기록. 운영진이 프로젝트 화면에서 진도·늦어짐·막힘을 본다.
-  커넥터가 연결되지 않아도 실습은 그대로 진행된다. 별도 조직 스킬 wbs-plan·wbs-update는 이 스킬로 대체.
+- daily-record 스킬 추가: 실습 단계 시작·통과, 기획 내용, 사이트·채널 주소, 막힌 점을 AXile Crew 작업계획(조직 커넥터 **AXile Crew WBS**의 `mark_step`·`update_fields`)에 기록. 교육생마다 커넥터에 한 번 로그인해야 한다(자동 연결 미사용). 운영진이 프로젝트 화면에서 진도·늦어짐·막힘을 본다.
+  커넥터가 연결되지 않아도 실습은 그대로 진행된다. 별도 조직 스킬 wbs-plan·wbs-update는 이 스킬로 대체(조직에서 삭제).
 
 ## v1.2에서 바뀐 점 (v1.1 대비)
 - 지표 수집을 GitHub Actions(market.yml)·AX Daily 저장소 참조에서 Claude 직접 수집(ECOS·FRED)으로 바꿈. market.yml 삭제.
