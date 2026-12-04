@@ -14,14 +14,14 @@ description: 하나캐피탈 팀 데일리 뉴스 사이트를 처음부터 만�
 - 각 단계는 이 플러그인의 해당 스킬(daily-github·daily-design·daily-market·daily-telegram·daily-run·daily-schedule)을 따른다. 플러그인이 없으면 템플릿 저장소의 `kit/skills/<이름>/SKILL.md`를 읽는다. 단계가 끝나면 **확인 기준**을 직접 확인하고 한 줄로 알린다.
 - **[직접] 단계는 3가지**다: ① Claude에 GitHub 연결 승인 ② 텔레그램 웹 로그인(휴대폰으로 QR) ③ 봇 토큰을 GitHub 비밀값에 붙여넣기.
   Claude는 이 단계를 하지 않는다. 화면을 그 자리까지 열어 두고, 아래 안내 문구로 부탁한 뒤 "다 했어요"를 기다린다. GitHub 로그인도 교육생이 직접 한다.
-- **진행 기록**: 단계를 시작·통과할 때, 기획 내용·주소가 정해질 때, 막혔을 때 daily-record 스킬로 AXile Crew 작업계획(커넥터 AXile Crew WBS)에 기록한다(확인 없이 조용히). 커넥터가 없으면 한 번만 알리고 실습은 계속한다.
+- **진행 기록**: 단계를 시작·통과할 때, 기획 내용·주소가 정해질 때, 막혔을 때 daily-record 스킬로 AXile Crew 작업계획(커넥터 AXile Crew WBS)에 기록한다(확인 없이 조용히). 커넥터는 **자동 연결**이라 교육생이 따로 설정하지 않는다. 연결이 안 되면 daily-record '연결이 안 될 때'대로 운영진에게 알리게 하고, 실습은 계속하되 단계마다 다시 확인한다.
 - 비밀번호·토큰 값은 읽거나 옮기지 않는다.
 - 화면 제어는 Claude 데스크톱 앱 내장 브라우저(없으면 Claude in Chrome)로 한다. 메뉴 이름이 바뀌었으면 '목적'으로 찾는다. 같은 동작이 두 번 실패하면 멈추고 교육생에게 화면을 보여 달라고 한다.
 - 운영 중인 다른 뉴스레터(예: AX Daily)의 저장소·봇·채널·예약 작업은 열지도 고치지도 않는다.
 - Gmail 커넥터, GitHub 토큰, Google Apps Script, 카카오 디벨로퍼스는 쓰지 않는다(v1.1부터 필요 없음).
 
 ## 1. 실습 준비 및 기본 정보 입력 (약 3분)
-0. 작업계획 연결 확인: daily-record '연결 확인'대로 `get_my_plan`을 조용히 한 번 호출한다. 안 되면 한 번만 안내하고 계속한다. 이어서 `mark_step(1, in_progress)`.
+0. 작업계획 연결 확인: daily-record '연결 확인'대로 `get_my_plan`을 조용히 호출한다. 되면 `mark_step(1, in_progress)`. 안 되면 daily-record '연결이 안 될 때' 안내를 보여 주고(운영진에게 Claude 로그인 이메일 전달) 실습을 계속한다.
 1. **양식 1**(daily-design `forms.md`)을 띄워 소속 본부·팀, 요즘 고민, 텔레그램 앱 유무를 한 번에 받는다. 대화창에 직접 적어 달라고 하지 않는다.
    - 소속은 daily-design `presets/조직.md`에서 찾아 "자금팀 → 자금·재무 유형으로 시작할게요"처럼 한 줄로 확인한다. 이때 id·name도 정해진다. 표에 없으면 하는 일을 묻고 가장 가까운 업무 유형을 제안해 확인받는다.
    - 고민은 3단계에서 소식·시사점 후보를 만드는 데 쓴다. 비었거나 막연하면 프리셋 '고민 예시'를 3단계에서 보여 준다.
@@ -79,6 +79,7 @@ description: 하나캐피탈 팀 데일리 뉴스 사이트를 처음부터 만�
 | 4 | data/index.json에 이 뉴스레터 id의 호(샘플 아님). 확정 여부는 대화로 다시 묻는다(양식 5) |
 | 5 | newsletter.yaml `telegram` 값, data/delivery/telegram.json `check.ok`와 `posts` |
 | 6 | 예약 작업 목록(list_triggers)에 '<name> 발행' |
+이어 하기 전에 `get_my_plan`으로 작업계획 연결부터 확인한다(안 되면 daily-record '연결이 안 될 때').
 가장 앞의 미완료 단계부터 이어 한다. 통과한 마지막 단계를 daily-record '이어하기'대로 한 번 기록한다. 새 대화창이어도 저장소에 설정이 올라가 있으므로 1·3단계를 다시 하지 않는다(소속은 newsletter.yaml `team`, 고민은 editorial.md 1절에서 읽는다).
 5단계 중간에 끊겼으면 텔레그램 웹에서 봇(@BotFather 대화의 /mybots)·채널이 이미 있는지 먼저 보고, 있으면 다시 만들지 않는다.
 
