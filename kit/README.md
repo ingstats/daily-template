@@ -1,4 +1,4 @@
-# 하나캐피탈 팀 데일리 키트 (AX추진TFT) — v1.5.4
+# 하나캐피탈 팀 데일리 키트 (AX추진TFT) — v1.5.5
 
 교육생이 Claude 데스크톱 앱에서 `/daily-start` 한 줄로 시작하면, Claude가 이 키트의 스킬을 따라
 팀 맞춤 뉴스 사이트(GitHub Pages)와 평일 텔레그램 채널 배포(받는 시각은 팀이 고름, 기본 08:00)까지 만듭니다. AX Daily Report(axdaily.site)를 일반화했습니다.
@@ -9,7 +9,7 @@
 - **키트 배포**: 비공개 저장소의 marketplace.json `sha`에 이 저장소의 배포할 커밋을 적어 푸시하면 조직 동기화가 자동으로 돌아 교육생에게 반영됩니다.
   이 저장소에 푸시만 해서는 교육생 플러그인이 바뀌지 않습니다(고정된 커밋을 씀).
 - 스킬 description(맨 위 설명)에는 꺾쇠(< >)를 쓰지 않습니다(claude.ai 경고).
-- 교육 자료(교육 가이드, 시작 문장): AXile Crew 게시판 https://my-own-data.com/hana_axile/board/5
+- 교육 자료(교육 가이드, 시작 문장): AXile Crew 교육자료 게시판 https://my-own-data.com/hana_axile/board/9
 
 | 폴더 | 내용 |
 |---|---|
@@ -36,7 +36,15 @@
 - 기본 6종: 국고채 3년, CD 91일, 원/달러, KOSPI, KOSDAQ(한국은행 ECOS), NASDAQ(미국 연준 FRED).
 - Claude가 아침 발행 때 원천을 직접 읽고 market.py가 검사·병합합니다. 설치 때 1년치도 Claude가 읽습니다. API 키·자동 실행·PC가 필요 없습니다.
 - 금융투자협회 원천(여전채 AA-·여전채 스프레드·하나캐피탈 발행금리)은 해외 서버 접속을 막아 자동 수집이 불가능해 넣지 않았습니다.
-- 팀·관심 주제별 추가·삭제 추천: skills/daily-market/sources.md 3절.
+- 팀·관심 주제별 추가·삭제 추천: skills/daily-market/sources.md 3절. 추천 후보 9종도 템플릿 data/market.json에 약 1년치가 있다(배포 전 템플릿 샘플을 갱신할 때 15종 모두 갱신).
+
+## v1.5.5에서 바뀐 점 (2026-12-08 전 팀 점검 반영)
+- 인사 프리셋 섹션 id `finance_hr` → `finance-hr`(밑줄은 발행 규격 위반이라 인사팀 첫 호가 검사에서 막히던 문제). daily-design에 섹션 id 규칙(영문 소문자·숫자·하이픈) 명시.
+- 템플릿 data/market.json에 추천 후보 9종(kr10y·aa3y·base·jpykrw·eurkrw·cpi·wti·sp500·us10y) 약 1년치를 원천(ECOS·FRED)에서 모아 넣음. 기본 6종도 12-07까지 갱신. 후보를 골라도 설치 때 빈 날짜만 읽는다(자금팀 추천 기준 약 92번 → 약 9번). sources.md 상태 '미확인' → '확인'.
+- `market.py adopt` 대조를 지표마다 1개 날짜로(교육생 동시 읽기로 WebFetch 한도에 걸리지 않게), `status`의 월간 지표(cpi) '오래됨' 기준 70일.
+- 텔레그램 봇·채널 아이디: 이미 쓰일 때 붙이는 GitHub 아이디 꼬리를 32자 안으로 자르는 규칙(같은 팀 교육생 2명 이상일 때 8개 팀에서 한도 초과하던 문제).
+- 텔레그램 점검 실패 후 토큰·권한을 고쳤을 때 Actions 「Run workflow」로 점검을 다시 돌리는 방법 추가.
+- 옛 표현 정리(0단계·관심 질문·기획 대화 7번·3단계 피드백), 카드 4 지표 선택지를 추천 없는 업무 유형에 맞게, 교육자료 게시판 board/9.
 
 ## v1.5.1에서 바뀐 점
 - 작업계획 커넥터(AXile Crew WBS)가 **자동 연결**로 바뀜(2026-12-04, Crew 서버 jwt-bearer 지원). 교육생은 Crew 로그인·커넥터 연결을 하지 않는다. Claude 로그인 이메일이 Crew 명단과 같아야 한다.

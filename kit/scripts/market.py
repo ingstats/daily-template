@@ -118,7 +118,7 @@ def urls(days: int, since_last: bool = False, ids: set | None = None) -> list:
 def adopt() -> int:
     """템플릿 data/market.json(원천 ECOS·FRED에서 모은 약 1년치)을 이 사이트 값으로 이어 쓴다.
     sample 표시를 지우고, indicators.json에 없는 지표는 빼고, 1년 넘은 값은 자른다.
-    그리고 지표마다 가운데 날짜 2개의 대조용 주소를 보여 준다(원천 값과 같은지 확인)."""
+    그리고 지표마다 가운데 날짜 1개의 대조용 주소를 보여 준다(원천 값과 같은지 확인)."""
     cur = load_market()
     if not cur.get("sample"):
         print("이미 이 사이트 값입니다(샘플 아님). 빈 날짜는 urls --since-last로 읽으세요.")
@@ -136,7 +136,7 @@ def adopt() -> int:
     have = {i["id"] for i in keep}
     for i in keep:
         s, f = i["series"], cfg[i["id"]].get("fetch") or {}
-        for p in (s[len(s) // 3], s[2 * len(s) // 3]) if len(s) >= 3 else ():
+        for p in (s[len(s) // 2],) if s else ():           # 지표마다 1개 날짜(가운데)만 대조 — 교육생이 동시에 읽어 WebFetch 한도에 걸리지 않게
             u = ecos_url(f, p[0], p[0]) if f.get("type") == "ecos" else fred_url(f, p[0], p[0]) if f.get("type") == "fred" else None
             if u:
                 print(json.dumps({"verify": i["id"], "date": p[0], "expect": p[1], "url": u}, ensure_ascii=False))
@@ -292,10 +292,12 @@ def status(mk: dict | None = None) -> int:
     t = date.fromisoformat(today())
     bad = 0
     holes = gaps(mk)
+    cyc = {d["id"]: (d.get("fetch") or {}).get("cycle", "D") for d in load_cfg().get("indicators", [])}
     for i in mk.get("indicators", []):
         s = i.get("series") or []
         last = s[-1] if s else None
-        old = last and (t - date.fromisoformat(last[0])).days > (40 if i.get("kind") == "event" else 6)
+        limit = 40 if i.get("kind") == "event" else 70 if cyc.get(i["id"]) == "M" else 6   # 월간 지표(cpi)는 한 달 늦게 나옴
+        old = last and (t - date.fromisoformat(last[0])).days > limit
         bad += bool(old) or not last or i["id"] in holes
         note = ("  ← 오래됨" if old else "") + (f"  ← 빠진 날짜 {', '.join(holes[i['id']][:5])}" if i["id"] in holes else "")
         print(f"{i['id']:8} {i['label']:<18} {('%s %s' % tuple(last)) if last else '없음':<22} {len(s):>3}일{note}")

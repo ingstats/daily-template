@@ -19,7 +19,15 @@ description: 팀 데일리를 텔레그램 채널로 평일 받는 시각(기본
 | 채널 이름 | newsletter.yaml `name` | 자금팀 Daily Newsletter |
 | 채널 공개 주소 | `hc_` + id(하이픈→밑줄) | `hc_finance_daily` → t.me/hc_finance_daily |
 | 채널 설명 | description + ` 전체 보기: ` + 사이트 주소(https:// 없이) | |
-아이디·주소는 텔레그램 전체에서 하나뿐이어야 한다. 이미 쓰이면 GitHub 아이디를 붙인다(`hc_finance_daily_hong_bot`).
+아이디·주소는 텔레그램 전체에서 하나뿐이어야 하고, **영문·숫자·밑줄 5~32자**(봇 아이디는 `bot`으로 끝남)만 된다. 같은 팀 교육생이 먼저 만들었으면 이미 쓰이고 있다.
+이미 쓰이면 GitHub 아이디(소문자, 영문·숫자만)를 앞에서부터 잘라 붙이되 **32자를 넘지 않게** 자른다. 봇과 채널에 같은 꼬리를 쓴다.
+| 단계 | 봇 아이디 | 채널 공개 주소 |
+|---|---|---|
+| 기본 | `hc_<id>_bot` | `hc_<id>` |
+| 이미 쓰임 | `hc_<id>_<꼬리>_bot` — 꼬리 길이 = 32 − (`hc_<id>_bot` 길이 + 1), 최소 2자 | `hc_<id>_<꼬리>` |
+| 그래도 쓰임 | 꼬리 끝 1자를 숫자 2·3…으로 바꿈 | 같게 |
+예: id `credit-review-daily`, GitHub 아이디 `hongkildong77` → `hc_credit_review_daily_bot`(26자) 사용 중 → 꼬리 5자 `hongk` → `hc_credit_review_daily_hongk_bot`(32자), 채널 `hc_credit_review_daily_hongk`.
+보내기 전에 길이를 센다(`python3 -c "print(len('…'))"`). 32자를 넘으면 BotFather가 거절한다.
 
 ## 1. 텔레그램 웹 열기 → [직접] 로그인
 1. 내장 브라우저로 `https://web.telegram.org/a/`를 연다. **반드시 `/a/` 판**을 쓴다(`/k/` 판은 내장 브라우저에서 빈 화면).
@@ -55,6 +63,7 @@ description: 팀 데일리를 텔레그램 채널로 평일 받는 시각(기본
 2. newsletter.yaml이 올라가면 '텔레그램 발송' 자동 실행이 봇·채널을 점검한다(약 1분). 1분 뒤 `git -C <작업 폴더> pull -q` → `data/delivery/telegram.json`의 `check.ok`가 `true`인지 본다.
    - `false`면 `check.error` 문구대로 고친다(토큰 오타 → 5절 다시, 봇 권한 → 4절, 채널 주소 → newsletter.yaml).
    - 파일이 없으면 저장소 Actions 탭의 '텔레그램 발송' 실행 결과를 열어 '문제:' 줄을 읽는다.
+   - **고친 뒤 점검 다시 돌리기**: 비밀값(토큰)이나 텔레그램 쪽(봇 권한·채널 공개)만 고친 경우에는 저장소에 올라가는 파일이 없어 자동 실행이 다시 돌지 않는다. 화면 제어로 `https://github.com/<github_repo>/actions/workflows/telegram.yml`을 열고 「Run workflow」 → mode `send` 그대로 → 초록 「Run workflow」를 누른다(로그인 화면이 나오면 [직접] GitHub 로그인). 약 1분 뒤 `git pull -q` 후 `check.ok`를 다시 본다. newsletter.yaml을 고친 경우에는 publish.py로 올리면 자동으로 다시 돈다.
 3. 사이트 상단·구독 띠에 「텔레그램으로 받기」 버튼이 보인다(설정이 비어 있으면 숨겨진다).
 4. 같은 자동 실행이 점검 뒤 **오늘 호를 채널에 바로 게시**한다(설치 첫 게시 규칙, 06:00~22:00). `telegram.json`의 `posts`에 오늘 날짜가 생기면 교육생에게 휴대폰 텔레그램을 확인해 달라고 한다. 오늘 호가 없으면(날을 넘겨 이어 하는 경우) daily-run으로 오늘 호를 먼저 올린다.
 확인 기준: `check.ok = true`, `posts`에 오늘 날짜, 사이트에 텔레그램 버튼.
@@ -74,8 +83,10 @@ description: 팀 데일리를 텔레그램 채널로 평일 받는 시각(기본
 | 메시지 입력칸이 막혀 글자가 안 들어감(BotFather 대화 등) | 브라우저 창이 숨겨진 상태에서 텔레그램을 열면 생긴다. 같은 주소로 새로고침(navigate)하면 풀린다. 계속되면 교육생에게 브라우저 창을 띄워 달라고 부탁한다 |
 | 클릭이 반응하지 않음 | find/read_page의 ref로 누른다. 저장 버튼이 화면 아래로 잘려 있으면 `document.querySelector('button[aria-label="Save"]').click()` |
 | 입력칸에 글자가 두 번 들어감 | 입력값을 `[...document.querySelectorAll('input,textarea')].map(e=>e.value)`로 읽어 확인하고, 틀리면 칸을 비우고 다시 입력 |
-| check.error '봇 토큰이 맞지 않습니다' | 5절 비밀값을 다시 저장(같은 이름으로 Update) |
-| check.error '채널을 찾지 못했습니다' | 채널이 Public인지, newsletter.yaml telegram 주소 철자 |
+| check.error '봇 토큰이 맞지 않습니다' | 5절 비밀값을 다시 저장(같은 이름으로 Update) → 6절 '점검 다시 돌리기' |
+| check.error '채널을 찾지 못했습니다' | 채널이 Public인지(고쳤으면 6절 '점검 다시 돌리기'), newsletter.yaml telegram 주소 철자(고쳐 publish.py로 올리면 다시 돎) |
+| check.error '봇이 채널 관리자가 아니거나…' | 4절 관리자·권한 → 6절 '점검 다시 돌리기' |
+| BotFather가 아이디를 거절('Sorry, this username is invalid' 등) | 32자 초과·`bot`으로 끝나지 않음·허용 안 되는 글자 → 0절 규칙으로 다시 |
 | 받는 시각에 안 올라옴 | 사이트에 오늘 호가 있는지(data/index.json), Actions 탭 '텔레그램 발송' 실행 결과 |
 | 토큰이 노출됨 | 「@BotFather」에서 `/revoke` → 새 토큰을 5절처럼 다시 저장 |
 - 텔레그램 페이지는 가끔 PC 클립보드를 바꾼다. 교육생에게 토큰은 BotFather 메시지에서 직접 복사하라고 안내한다.
