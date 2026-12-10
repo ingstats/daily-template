@@ -1,4 +1,4 @@
-# 하나캐피탈 팀 데일리 키트 (AX추진TFT) — v1.6.0
+# 하나캐피탈 팀 데일리 키트 (AX추진TFT) — v1.6.1
 
 교육생이 Claude 데스크톱 앱에서 `/daily-start` 한 줄로 시작하면, Claude가 이 키트의 스킬을 따라
 팀 맞춤 뉴스 사이트(GitHub Pages)와 평일 텔레그램 채널 배포(받는 시각은 팀이 고름, 기본 08:00)까지 만듭니다. AX Daily Report(axdaily.site)를 일반화했습니다.
@@ -6,8 +6,11 @@
 ## 배포
 - 이 폴더(`kit/`)가 Claude 플러그인 **hana-daily-kit**입니다. 조직 동기화는 비공개 저장소만 받으므로, 비공개 저장소 `ingstats/hana-axile-plugins`의
   `.claude-plugin/marketplace.json`이 이 폴더를 가리킵니다(git-subdir). 조직 설정 › Plugins & skills › Add › Sync from GitHub로 그 저장소를 등록합니다.
-- **키트 배포**: 비공개 저장소의 marketplace.json `sha`에 이 저장소의 배포할 커밋을 적어 푸시하면 조직 동기화가 자동으로 돌아 교육생에게 반영됩니다.
-  이 저장소에 푸시만 해서는 교육생 플러그인이 바뀌지 않습니다(고정된 커밋을 씀).
+- **키트 배포**(두 저장소를 순서대로):
+  1. 이 저장소(daily-template) `kit/`을 고치고 `kit/.claude-plugin/plugin.json`의 `version`과 이 README 첫 줄 버전·변경 내용을 올린 뒤 main에 push한다. 나온 커밋 해시(sha)를 적어 둔다.
+  2. 배포 저장소 `ingstats/hana-axile-plugins`에서 새 브랜치(예 `release/v1.6.1`)를 만들어 `.claude-plugin/marketplace.json`의 `source.sha`(1의 커밋)와 `version`(plugin.json과 같은 값), README "현재 배포" 줄을 고치고, **PR을 만들어 main에 병합**한다.
+  - 조직 자동 동기화는 버전을 올린 PR이 기본 브랜치에 **병합될 때만** 돈다. 배포 저장소 main에 직접 push하면 돌지 않는다(v1.3.0 때 반영 안 된 원인, v1.6.0도 직접 push됨). 이 저장소에 push만 해서도 교육생 플러그인은 바뀌지 않는다(고정된 커밋을 씀).
+  - 동기화가 안 돌았으면 조직 설정 › 플러그인 및 Skills › 마켓플레이스에서 「Re-sync」를 누른다.
 - 스킬 description(맨 위 설명)에는 꺾쇠(< >)를 쓰지 않습니다(claude.ai 경고).
 - 교육 자료(교육 가이드, 시작 문장): AXile Crew 교육자료 게시판 https://my-own-data.com/hana_axile/board/9
 
@@ -37,6 +40,9 @@
 - Claude가 아침 발행 때 원천을 직접 읽고 market.py가 검사·병합합니다. 설치 때 1년치도 Claude가 읽습니다. API 키·자동 실행·PC가 필요 없습니다.
 - 금융투자협회 원천(여전채 AA-·여전채 스프레드·하나캐피탈 발행금리)은 해외 서버 접속을 막아 자동 수집이 불가능해 넣지 않았습니다.
 - 팀·관심 주제별 추가·삭제 추천: skills/daily-market/sources.md 3절. 추천 후보 9종도 템플릿 data/market.json에 약 1년치가 있다(배포 전 템플릿 샘플을 갱신할 때 15종 모두 갱신).
+
+## v1.6.1에서 바뀐 점
+- 배포 절차 정정: 배포 저장소는 PR 병합으로만 자동 동기화된다(위 '키트 배포'). v1.6.0은 배포 저장소 main에 직접 push되어 동기화되지 않았을 수 있어, v1.6.1을 PR로 다시 배포한다. 스킬 내용은 v1.6.0과 같다(`/survey` 포함).
 
 ## v1.6.0에서 바뀐 점
 - `survey` 스킬 추가: 직원이 `/survey`를 입력하면 AXile Crew 정기모임(12월 8일) 설문 페이지를 대화창 옆에 바로 연다(열 수 없는 환경에서는 링크 안내).
