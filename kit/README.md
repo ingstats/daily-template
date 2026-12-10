@@ -1,4 +1,4 @@
-# 하나캐피탈 팀 데일리 키트 (AX추진TFT) — v1.6.1
+# 하나캐피탈 팀 데일리 키트 (AX추진TFT) — v1.6.2
 
 교육생이 Claude 데스크톱 앱에서 `/daily-start` 한 줄로 시작하면, Claude가 이 키트의 스킬을 따라
 팀 맞춤 뉴스 사이트(GitHub Pages)와 평일 텔레그램 채널 배포(받는 시각은 팀이 고름, 기본 08:00)까지 만듭니다. AX Daily Report(axdaily.site)를 일반화했습니다.
@@ -16,7 +16,7 @@
 
 | 폴더 | 내용 |
 |---|---|
-| skills/ | 스킬 11종 — survey(정기모임 설문 페이지 열기), daily-start(전체 진행), daily-record(AXile Crew 작업계획 기록, 커넥터 AXile Crew WBS), daily-github, daily-design, daily-market, daily-telegram, daily-run, daily-schedule, daily-domain(고유 주소, 선택), daily-extend(시연) |
+| skills/ | 스킬 11종 — survey(정기모임 설문 링크 안내), daily-start(전체 진행), daily-record(AXile Crew 작업계획 기록, 커넥터 AXile Crew WBS), daily-github, daily-design, daily-market, daily-telegram, daily-run, daily-schedule, daily-domain(고유 주소, 선택), daily-extend(시연) |
 | scripts/ | build.py(발행 검사), publish.py(커밋·푸시·Pages 확인), market.py(지표 주소·검사·병합), telegram.py(채널 게시·점검·미리 보기) |
 | schema/ | 발행물 규격 v2 |
 
@@ -40,6 +40,10 @@
 - Claude가 아침 발행 때 원천을 직접 읽고 market.py가 검사·병합합니다. 설치 때 1년치도 Claude가 읽습니다. API 키·자동 실행·PC가 필요 없습니다.
 - 금융투자협회 원천(여전채 AA-·여전채 스프레드·하나캐피탈 발행금리)은 해외 서버 접속을 막아 자동 수집이 불가능해 넣지 않았습니다.
 - 팀·관심 주제별 추가·삭제 추천: skills/daily-market/sources.md 3절. 추천 후보 9종도 템플릿 data/market.json에 약 1년치가 있다(배포 전 템플릿 샘플을 갱신할 때 15종 모두 갱신).
+
+## v1.6.2에서 바뀐 점
+- `survey` 안내문 간결화: 제목, [설문 열기] 링크(약 3분), 1인 1회 안내 한 줄만 보낸다. 응답 전 감사 인사와 긴 주소 노출을 뺐다.
+- 페이지 자동 열기 시도를 뺐다. Claude 웹 대화창에서는 열리지 않고 영어 작업 표시("Checking which artifact tools…")만 보여 혼란을 주었기 때문이다. 이제 도구 호출 없이 안내문만 보낸다.
 
 ## v1.6.1에서 바뀐 점
 - 배포 절차 정정: 배포 저장소는 PR 병합으로만 자동 동기화된다(위 '키트 배포'). v1.6.0은 배포 저장소 main에 직접 push되어 동기화되지 않았을 수 있어, v1.6.1을 PR로 다시 배포한다. 스킬 내용은 v1.6.0과 같다(`/survey` 포함).
